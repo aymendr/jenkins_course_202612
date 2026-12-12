@@ -1,6 +1,8 @@
 pipeline {
   agent any
-
+  tools {
+      maven 'maven3'
+  }
   options {
     timestamps()
     buildDiscarder(logRotator(numToKeepStr: '10'))

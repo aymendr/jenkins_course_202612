@@ -1,4 +1,4 @@
-package com.formation.springboot;
+package com.example.webapp;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.Test;
