@@ -27,17 +27,9 @@ pipeline {
       }
     }
 
-    stage('SonarQube & Quality Gate') {
+    stage('Controle Couverture JaCoCo') {
       steps {
-        withSonarQubeEnv('SonarQube-Server') {
-          sh '''
-            mvn -B sonar:sonar \
-              -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
-          '''
-        }
-        timeout(time: 5, unit: 'MINUTES') {
-          waitForQualityGate abortPipeline: true
-        }
+        sh 'mvn -B jacoco:check'
       }
     }
 
@@ -51,10 +43,10 @@ pipeline {
 
   post {
     success {
-      echo "Pipeline Spring Boot réussi : tests, qualité et JAR généré dans target/."
+      echo "Pipeline Spring Boot réussi : tests, rapports qualité/couverture et JAR généré dans target/."
     }
     failure {
-      echo "Échec du pipeline Spring Boot : vérifiez Surefire, l'analyse qualité, SonarQube ou les logs Maven."
+      echo "Échec du pipeline Spring Boot : vérifiez Surefire, JaCoCo, l'analyse statique ou les logs Maven."
     }
   }
 }
