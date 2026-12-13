@@ -1,7 +1,7 @@
 pipeline {
   agent any
   tools {
-      maven 'maven3'
+    maven 'maven3'
   }
   options {
     timestamps()
@@ -9,9 +9,35 @@ pipeline {
   }
 
   stages {
-    stage('Build & Test') {
+    stage('Build, Test & Couverture') {
       steps {
-        sh 'mvn -B clean test'
+        sh 'mvn -B clean test jacoco:report'
+      }
+      post {
+        always {
+          junit allowEmptyResults: false, testResults: 'target/surefire-reports/TEST-*.xml'
+          archiveArtifacts artifacts: 'target/site/jacoco/**', allowEmptyArchive: true
+        }
+      }
+    }
+
+    stage('Analyse Qualite (Checkstyle, PMD, SpotBugs)') {
+      steps {
+        sh 'mvn -B checkstyle:check pmd:check pmd:cpd-check spotbugs:check'
+      }
+    }
+
+    stage('SonarQube & Quality Gate') {
+      steps {
+        withSonarQubeEnv('SonarQube-Server') {
+          sh '''
+            mvn -B sonar:sonar \
+              -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
+          '''
+        }
+        timeout(time: 5, unit: 'MINUTES') {
+          waitForQualityGate abortPipeline: true
+        }
       }
     }
 
@@ -24,14 +50,11 @@ pipeline {
   }
 
   post {
-    always {
-      junit allowEmptyResults: true, testResults: 'target/surefire-reports/*.xml'
-    }
     success {
-      echo "Build Spring Boot réussi : JAR généré dans target/."
+      echo "Pipeline Spring Boot réussi : tests, qualité et JAR généré dans target/."
     }
     failure {
-      echo "Échec du build Spring Boot : vérifiez les logs Maven ou les rapports JUnit."
+      echo "Échec du pipeline Spring Boot : vérifiez Surefire, l'analyse qualité, SonarQube ou les logs Maven."
     }
   }
 }
