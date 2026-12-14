@@ -18,7 +18,7 @@ pipeline {
           junit allowEmptyResults: false, testResults: 'target/surefire-reports/TEST-*.xml'
           archiveArtifacts artifacts: 'target/site/jacoco/**', allowEmptyArchive: true
         }
-      }
+      
     }
 
     stage('Analyse Qualite (Checkstyle, PMD, SpotBugs)') {
