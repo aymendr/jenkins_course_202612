@@ -54,6 +54,7 @@ pipeline {
               sleep 2
             fi
 
+            JENKINS_NODE_COOKIE=dontKillMe HUDSON_SERVER_COOKIE=dontKillMe \
             nohup java -jar "$DEPLOY_DIR/webapp-current.jar" > "$DEPLOY_DIR/webapp.log" 2>&1 < /dev/null &
             sleep 5
 
