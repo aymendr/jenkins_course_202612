@@ -40,9 +40,6 @@ pipeline {
       }
     }
     stage('Deploy JAR') {
-        when {
-          branch 'main'
-        }
         steps {
           sh '''
             set -e
