@@ -1,7 +1,10 @@
 pipeline {
-  agent any
+  agent {
+    label 'docker-agent-1'
+  }
   tools {
     maven 'maven3'
+    jdk 'jdk21'
   }
   options {
     timestamps()
