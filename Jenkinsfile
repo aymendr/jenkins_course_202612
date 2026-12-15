@@ -45,7 +45,7 @@ pipeline {
         steps {
           sh '''
             set -e
-            DEPLOY_DIR="/var/jenkins_home/deployments/webapp"
+            DEPLOY_DIR="/home/jenkins/deployments/webapp"
             mkdir -p "$DEPLOY_DIR"
             cp target/*.jar "$DEPLOY_DIR/webapp-${BUILD_NUMBER}.jar"
             ln -sfn "$DEPLOY_DIR/webapp-${BUILD_NUMBER}.jar" "$DEPLOY_DIR/webapp-current.jar"
