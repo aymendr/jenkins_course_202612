@@ -23,7 +23,11 @@ pipeline {
         }
       }
     }
-
+    stage('Analyse Qualite (Checkstyle, PMD, SpotBugs)') {
+      steps {
+        sh 'mvn -B checkstyle:check pmd:check pmd:cpd-check spotbugs:check'
+      }
+    }
     stage('SonarQube Analysis') {
       steps {
         withSonarQubeEnv('sonarqube') {
@@ -35,11 +39,7 @@ pipeline {
         }
       }
     }
-    stage('Analyse Qualite (Checkstyle, PMD, SpotBugs)') {
-      steps {
-        sh 'mvn -B checkstyle:check pmd:check pmd:cpd-check spotbugs:check'
-      }
-    }
+
 
     stage('Controle Couverture JaCoCo') {
       steps {
