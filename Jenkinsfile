@@ -27,7 +27,11 @@ pipeline {
     stage('SonarQube Analysis') {
       steps {
         withSonarQubeEnv('sonarqube') {
-          sh 'mvn sonar:sonar -Dsonar.projectKey=jenkins_course_202612'
+          sh 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+  -Dsonar.projectKey=jenkins_course_202612 \
+  -Dsonar.host.url="http://192.168.1.170:9000" \
+  -Dsonar.token="squ_d17dbfd9b30755aa28d420af7fde56a90a79a66a"'
+          //sh 'mvn sonar:sonar -Dsonar.projectKey=jenkins_course_202612'
         }
       }
     }
