@@ -23,6 +23,13 @@ pipeline {
       }
     }
 
+    stage('SonarQube Analysis') {
+      steps {
+        withSonarQubeEnv('sonarqube') {
+          sh 'mvn sonar:sonar -Dsonar.projectKey=jenkins_course_202612'
+        }
+      }
+    }
     stage('Analyse Qualite (Checkstyle, PMD, SpotBugs)') {
       steps {
         sh 'mvn -B checkstyle:check pmd:check pmd:cpd-check spotbugs:check'
@@ -34,6 +41,7 @@ pipeline {
         sh 'mvn -B jacoco:check'
       }
     }
+    
 
     stage('Package JAR') {
       steps {
@@ -65,6 +73,7 @@ pipeline {
           '''
         }
     }    
+
   }
 
   
