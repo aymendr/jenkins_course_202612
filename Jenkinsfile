@@ -1,8 +1,8 @@
 pipeline {
-  agent {
-    any
+  agent any
+  //  any
     //label 'docker-agent-1'
-  }
+  //}
   tools {
     maven 'maven3'
   }
