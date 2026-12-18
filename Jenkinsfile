@@ -39,19 +39,6 @@ pipeline {
         sh 'mvn -B checkstyle:check pmd:check pmd:cpd-check spotbugs:check'
       }
     }
-    stage('SonarQube Analysis') {
-      steps {
-        withSonarQubeEnv('sonarqube') {
-          sh 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
-  -Dsonar.projectKey=jenkins_course_202612 \
-  -Dsonar.host.url="$SONAR_HOST_URL" \
-  -Dsonar.token="$SONAR_TOKEN"'
-          //sh 'mvn sonar:sonar -Dsonar.projectKey=jenkins_course_202612'
-        }
-      }
-    }
-
-
     stage('Controle Couverture JaCoCo') {
       steps {
         sh 'mvn -B jacoco:check'
